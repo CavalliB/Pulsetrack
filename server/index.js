@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { pool } from './config/db.js';
 import proyectoRoutes from './routes/proyecto.routes.js';
+import usuarioRoutes from './routes/usuario.routes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -9,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use('/api/proyectos', proyectoRoutes);
+app.use('/api/usuarios', usuarioRoutes);
 
 // Endpoint de prueba para verificar que la API y la DB responden
 app.get('/api/health', async (req, res) => {
